@@ -23,4 +23,14 @@ val l3: List[String] = Cons("a", Cons("b", Nil))
 
 หมายความว่า ถ้า `X` เป็น subtype ของ `Y` จะทำให้ `List[X]` เป็น subtype ของ `List[Y]` ด้วย
 
->`Nothing` เป็น subtype ของทุก type ทำให้ในกรณีของ `List` นั้น `Nil` จึงเป็น subtype ของ `List[Int]`, `List[Double]` ด้วย
+>`Nothing` เป็น subtype ของทุก type ทำให้ในกรณีของ `List` นั้น `Nil` จึงเป็น subtype ของ `List[Int]`, `List[Double]` หรืออื่นๆด้วย
+
+##Companion Object##
+เรามักจะประกาศ **companion object** ควบคู่ไปกับการประกาศชนิดข้อมูลเสมอ
+```
+object List {
+  def sum() ...
+  def product() ...
+}
+```
+ประกาศ companion object ได้โดยประกาศ object ชื่อเดียวกันกับชนิดข้อมูล(`List`) แล้วประกาศ function สำหรับสร้างหรือทำงานกับชนิดข้อมูลนั้นๆเอาไว้
