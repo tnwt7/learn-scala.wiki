@@ -1,4 +1,26 @@
+##Declaration##
+ประกาศชนิดข้อมูลใหม่โดยใช้ `trait`
 ```
 sealed trait List[+A]
 ```
-We use `trait` to introduce a data type. Adding `sealed` in front to indicate that all implementations of the `trait` **must** be declared in this file.
+ใช้ `sealed` เพื่อบังคับให้ประกาศ implementation ทั้งหมดของ `List` ในไฟล์เดียวกัน
+
+##Implementations##
+```
+case object Nil extends List[Nothing]
+case class Cons[+A](head: A, tail: List[A]) extends List[A]
+```
+ใช้ `case` เพื่อประกาศ implementation ที่เป็นไปได้
+
+ในกรณีนี้จะสามารถใช้งาน `List` แบบนี้ได้
+```
+val l1: List[Double] = Nil
+val l2: List[Int] = Cons(1, Nil)
+val l3: List[String] = Cons("a", Cons("b", Nil))
+```
+###Covariant###
+เครื่องหมาย `+` ใน `List[+A]` เป็น variance annotation ที่บอกว่า A เป็น **covariant** หรือเรียกอีกแบบว่า **positive parameter** ของชนิดข้อมูล `List`
+
+หมายความว่า ถ้า `X` เป็น subtype ของ `Y` จะทำให้ `List[X]` เป็น subtype ของ `List[Y]` ด้วย
+
+>`Nothing` เป็น subtype ของทุก type ทำให้ในกรณีของ `List` นั้น `Nil` จึงเป็น subtype ของ `List[Int]`, `List[Double]` ด้วย
