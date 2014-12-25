@@ -13,3 +13,28 @@ def product(ds: List[Double]): Double = ds match {
   case Cons(x, xs) => x * product(xs)
 }
 ```
+>ในกรณีที่มีหลาย pattern ที่ match จะเลือก pattern แรก
+
+##Example##
+ตัวแปร `_` จะ match ทุก expression
+```
+List(1,2,3) match {
+  case _ => 42
+}
+# result => 42
+
+List(1,2,3) match {
+  case Cons(h, _) => h
+}
+# result => 1
+
+List(1,2,3) match {
+  case Cons(_, t) => t
+}
+# result List(2,3)
+
+List(1,2,3) match {
+  case Nil => 42
+}
+# runtime MatchError
+```
