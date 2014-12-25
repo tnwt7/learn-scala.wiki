@@ -34,3 +34,11 @@ object List {
 }
 ```
 ประกาศ companion object ได้โดยประกาศ object ชื่อเดียวกันกับชนิดข้อมูล(`List`) แล้วประกาศ function สำหรับสร้างหรือทำงานกับชนิดข้อมูลนั้นๆเอาไว้
+
+##apply()##
+เรามักจะสร้าง function `apply()` เอาไว้ใน companion object ด้วยเสมอ function นี้เป็น variadic function ช่วยให้สามารถสร้างใช้ชนิดข้อมูลนั้นๆในแบบ `List(1,2,3)` หรือ `List("Hi", "Hello")` ได้
+```
+def apply[A](as: A*): List[A] =
+  if (as.isEmpty) Nil
+  else Cons(as.head, apply(as.tail: _*))
+```
