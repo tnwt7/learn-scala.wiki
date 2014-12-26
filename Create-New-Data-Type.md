@@ -34,6 +34,14 @@ object List {
 }
 ```
 ประกาศ companion object ได้โดยประกาศ object ชื่อเดียวกันกับชนิดข้อมูล(`List`) แล้วประกาศ function สำหรับสร้างหรือทำงานกับชนิดข้อมูลนั้นๆเอาไว้
+##Object-oriented Style##
+เราสามารถใช้ definition block แทน Companion Object เพื่อให้สามารถเรียก function ในแบบ `obj.fn()` แทนที่จะเป็น `fn(obj)`
+```
+trait Option[+A] {
+  def map(...)
+  def flatMap(...)
+}
+```
 
 ##apply()##
 เรามักจะสร้าง function `apply()` เอาไว้ใน companion object ด้วยเสมอ function นี้เป็น variadic function ช่วยให้สามารถสร้างใช้ชนิดข้อมูลนั้นๆในแบบ `List(1,2,3)` หรือ `List("Hi", "Hello")` ได้
